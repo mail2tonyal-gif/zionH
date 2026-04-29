@@ -1,0 +1,73 @@
+FANUC DCS Verification File
+Robot: M-20iA/12L
+Controller: R-30iB Plus
+Date: 2024-03-15
+
+[SYSTEM INFO]
+Robot Model = M-20iA/12L
+Controller = R-30iB Plus
+Software Version = V9.10P/10
+DCS Version = 1.04
+
+[CART CHECK 1]
+Zone Name = WORK_ZONE_1
+_type = CART CHECK
+Enable = TRUE
+Stop Type = STOP1
+X_Min = -800.0
+X_Max =  800.0
+Y_Min = -600.0
+Y_Max =  600.0
+Z_Min =    0.0
+Z_Max = 1500.0
+Comment = Main working envelope - Cartesian
+
+[CART CHECK 2]
+Zone Name = FENCE_ZONE
+_type = CART CHECK
+Enable = TRUE
+Stop Type = STOP0
+X_Min = -1200.0
+X_Max =  1200.0
+Y_Min = -1200.0
+Y_Max =  1200.0
+Z_Min = -200.0
+Z_Max = 2000.0
+Comment = Safety fence boundary zone
+
+[JOINT CHECK 1]
+Zone Name = SINGULARITY_AVOID
+_type = JOINT CHECK
+Enable = TRUE
+Stop Type = STOP1
+J1_Min = -170.0
+J1_Max =  170.0
+J2_Min =  -90.0
+J2_Max =   80.0
+J3_Min =  -75.0
+J3_Max =  255.0
+J4_Min = -190.0
+J4_Max =  190.0
+J5_Min = -125.0
+J5_Max =  125.0
+J6_Min = -360.0
+J6_Max =  360.0
+Comment = Joint limits with singularity avoidance margins
+
+[SPEED CHECK 1]
+Zone Name = SPEED_LIMIT_ZONE
+_type = SPEED CHECK
+Enable = TRUE
+Speed Limit = 250
+Units = mm/s
+Trigger = DI[101]
+Comment = Reduced speed zone near operator station
+
+[SPEED CHECK 2]
+Zone Name = FULL_SPEED_ZONE
+_type = SPEED CHECK
+Enable = TRUE
+Speed Limit = 2000
+Units = mm/s
+Trigger = DI[102]
+Comment = Normal operating speed zone
